@@ -102,7 +102,7 @@ export function WorkoutGlasses() {
     appName: 'ER WORKOUT',
     headerClock: true,
     getPageMode: (screen) => {
-      if (screen === 'workout-list') return 'home';
+      if (screen === 'workout-list') return 'main';
       if (screen === 'workout-detail' || screen === 'active') return 'split';
       return 'text';
     },
