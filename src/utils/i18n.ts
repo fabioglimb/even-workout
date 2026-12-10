@@ -13,7 +13,7 @@ export const APP_LANGUAGES: { id: AppLanguage; name: string }[] = [
   { id: 'ru', name: 'Русский' },
 ];
 
-const translations: Record<string, Record<AppLanguage, string>> = {
+const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: string }> = {
   // ── Settings ──
   'settings.title': {
     en: 'Settings', it: 'Impostazioni', es: 'Ajustes', fr: 'Paramètres', de: 'Einstellungen',
@@ -716,6 +716,88 @@ const translations: Record<string, Record<AppLanguage, string>> = {
   'settings.field.nextExercise': {
     en: 'Next Exercise', it: 'Prossimo Esercizio', es: 'Próximo Ejercicio', fr: 'Exercice Suivant', de: 'Nächste Übung',
     pt: 'Próximo Exercício', ja: '次のエクササイズ', zh: '下一个练习', ko: '다음 운동', ru: 'Следующее упражнение',
+  },
+  // ── Routines, Today, weekly summary (2.0) ──
+  'routines.title': {
+    en: 'Routines', it: 'Routine', es: 'Rutinas', fr: 'Routines', de: 'Routinen', pt: 'Rotinas',
+  },
+  'routines.weeklyPlan': {
+    en: 'Weekly plan', it: 'Piano settimanale', es: 'Plan semanal', fr: 'Plan de la semaine', de: 'Wochenplan', pt: 'Plano semanal',
+  },
+  'routines.emptyPlan': {
+    en: 'Nothing planned yet. Pick a short routine and the days you want to do it: it shows up on the glasses each day.', it: 'Ancora niente in programma. Scegli una routine breve e i giorni in cui farla: la ritrovi sugli occhiali ogni giorno.', es: 'Aún no hay nada planificado. Elige una rutina corta y los días: aparecerá en las gafas cada día.', fr: 'Rien de prévu. Choisissez une routine courte et les jours : elle apparaîtra sur les lunettes chaque jour.', de: 'Noch nichts geplant. Wähle eine kurze Routine und die Tage: Sie erscheint täglich auf der Brille.', pt: 'Nada planejado ainda. Escolha uma rotina curta e os dias: ela aparece nos óculos todo dia.',
+  },
+  'routines.addToPlan': {
+    en: 'Add to weekly plan', it: 'Aggiungi al piano', es: 'Añadir al plan', fr: 'Ajouter au plan', de: 'Zum Plan hinzufügen', pt: 'Adicionar ao plano',
+  },
+  'routines.editSlot': {
+    en: 'Edit plan', it: 'Modifica piano', es: 'Editar plan', fr: 'Modifier le plan', de: 'Plan bearbeiten', pt: 'Editar plano',
+  },
+  'routines.short': {
+    en: 'Short routines', it: 'Routine brevi', es: 'Rutinas cortas', fr: 'Routines courtes', de: 'Kurze Routinen', pt: 'Rotinas curtas',
+  },
+  'routines.moves': {
+    en: 'moves', it: 'esercizi', es: 'ejercicios', fr: 'mouvements', de: 'Übungen', pt: 'exercícios',
+  },
+  'routines.start': {
+    en: 'Start', it: 'Inizia', es: 'Empezar', fr: 'Démarrer', de: 'Starten', pt: 'Iniciar',
+  },
+  'routines.what': {
+    en: 'Routine or workout', it: 'Routine o allenamento', es: 'Rutina o entrenamiento', fr: 'Routine ou séance', de: 'Routine oder Training', pt: 'Rotina ou treino',
+  },
+  'routines.days': {
+    en: 'Days', it: 'Giorni', es: 'Días', fr: 'Jours', de: 'Tage', pt: 'Dias',
+  },
+  'routines.everyDay': {
+    en: 'Every day', it: 'Ogni giorno', es: 'Cada día', fr: 'Tous les jours', de: 'Täglich', pt: 'Todo dia',
+  },
+  'routines.weekdays': {
+    en: 'Weekdays', it: 'Feriali', es: 'Laborables', fr: 'En semaine', de: 'Werktags', pt: 'Dias úteis',
+  },
+  'routines.save': {
+    en: 'Save', it: 'Salva', es: 'Guardar', fr: 'Enregistrer', de: 'Speichern', pt: 'Salvar',
+  },
+  'routines.remove': {
+    en: 'Remove', it: 'Rimuovi', es: 'Quitar', fr: 'Retirer', de: 'Entfernen', pt: 'Remover',
+  },
+  'today.title': {
+    en: 'Today', it: 'Oggi', es: 'Hoy', fr: "Aujourd'hui", de: 'Heute', pt: 'Hoje',
+  },
+  'today.dayStreak': {
+    en: 'day streak', it: 'giorni di fila', es: 'días seguidos', fr: "jours d'affilée", de: 'Tage in Folge', pt: 'dias seguidos',
+  },
+  'today.noPlan': {
+    en: 'No routine planned for today. A few minutes a day is enough to build the habit.', it: "Nessuna routine prevista per oggi. Bastano pochi minuti al giorno per creare l'abitudine.", es: 'Ninguna rutina para hoy. Unos minutos al día bastan para crear el hábito.', fr: "Aucune routine prévue aujourd'hui. Quelques minutes par jour suffisent.", de: 'Heute keine Routine geplant. Ein paar Minuten am Tag reichen für die Gewohnheit.', pt: 'Nenhuma rotina para hoje. Alguns minutos por dia bastam para criar o hábito.',
+  },
+  'today.planRoutines': {
+    en: 'Plan routines', it: 'Pianifica le routine', es: 'Planificar rutinas', fr: 'Planifier des routines', de: 'Routinen planen', pt: 'Planejar rotinas',
+  },
+  'today.done': {
+    en: 'Done', it: 'Fatto', es: 'Hecho', fr: 'Fait', de: 'Erledigt', pt: 'Feito',
+  },
+  'today.checkIn': {
+    en: 'I trained today without the app', it: 'Mi sono allenato oggi senza app', es: 'Hoy entrené sin la app', fr: "Je me suis entraîné sans l'app", de: 'Heute ohne App trainiert', pt: 'Treinei hoje sem o app',
+  },
+  'today.undoCheckIn': {
+    en: "Undo today's check-in", it: 'Annulla il segno di oggi', es: 'Deshacer el registro de hoy', fr: "Annuler l'entrée du jour", de: 'Heutigen Eintrag rückgängig', pt: 'Desfazer registro de hoje',
+  },
+  'week.title': {
+    en: 'This week', it: 'Questa settimana', es: 'Esta semana', fr: 'Cette semaine', de: 'Diese Woche', pt: 'Esta semana',
+  },
+  'week.sessions': {
+    en: 'Sessions', it: 'Sessioni', es: 'Sesiones', fr: 'Séances', de: 'Einheiten', pt: 'Sessões',
+  },
+  'week.minutes': {
+    en: 'Minutes', it: 'Minuti', es: 'Minutos', fr: 'Minutes', de: 'Minuten', pt: 'Minutos',
+  },
+  'week.activeDays': {
+    en: 'Active days', it: 'Giorni attivi', es: 'Días activos', fr: 'Jours actifs', de: 'Aktive Tage', pt: 'Dias ativos',
+  },
+  'week.streak': {
+    en: 'Streak', it: 'Serie', es: 'Racha', fr: 'Série', de: 'Serie', pt: 'Sequência',
+  },
+  'week.best': {
+    en: 'best', it: 'record', es: 'mejor', fr: 'record', de: 'Rekord', pt: 'recorde',
   },
 };
 

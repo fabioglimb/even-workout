@@ -39,6 +39,9 @@ export function WorkoutGlasses() {
     smartViewConfig,
     glassViewMode,
     toggleViewMode,
+    routinePlan,
+    scheduleEntries,
+    checkIns,
   } = useWorkoutContext();
   const navigate = useNavigate();
   const location = useLocation();
@@ -65,6 +68,9 @@ export function WorkoutGlasses() {
     notesVisible,
     smartView: smartViewConfig,
     glassViewMode,
+    routinePlan,
+    scheduleEntries,
+    checkIns,
   };
   snapshotRef.current = snapshot;
 
