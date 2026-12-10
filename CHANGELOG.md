@@ -17,6 +17,8 @@ No breaking changes. Requires `even-toolkit` 1.8.0 and Even Hub SDK 0.0.16. Exis
 - **Dashboard card** (Even Realities app 2.5+): streak, next routine with time and length, and the week strip; expanded view lists today's routines with done marks.
 - Add to weekly plan from any workout's detail screen.
 - Glasses Today header, streak and Dashboard card texts follow the app language (en, it, es, fr, de, pt).
+- **Text brightness on the glasses Today home** (SDK 0.0.14+): weekday and streak slightly dimmed, week strip and separator dimmed, today's routines and workouts at full brightness. Older Even apps show everything at full brightness.
+- **Long press during a workout** marks the set done (skips the rest while resting), the same as the contextual menu's Set done / Skip rest. A long press right after a tap is the menu gesture and is ignored.
 
 ### Changed
 

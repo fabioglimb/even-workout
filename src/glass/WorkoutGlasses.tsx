@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router';
 import { useGlasses } from 'even-toolkit/useGlasses';
 import { createScreenMapper, createIdExtractor } from 'even-toolkit/glass-router';
 import { useWorkoutContext } from '../contexts/WorkoutContext';
-import { toDisplayData, toSplitData, onGlassAction, type WorkoutSnapshot } from './selectors';
+import { toDisplayData, toSplitData, toStackData, onGlassAction, type WorkoutSnapshot } from './selectors';
 import type { WorkoutActions } from './shared';
 import { t } from '../utils/i18n';
 import { dateKey } from '../utils/habits';
@@ -106,9 +106,12 @@ export function WorkoutGlasses() {
   ctxRef.current = { navigate, startWorkout, completeSet, skipRest, finishWorkout, startExerciseTimer, pauseExerciseTimer, requestExit, cancelExit, toggleNotes, toggleViewMode };
 
   // Wrap the router's onGlassAction to inject context
+  const lastActionAtRef = useRef(0);
   const handleGlassAction = useCallback(
-    (action: Parameters<typeof onGlassAction>[0], nav: Parameters<typeof onGlassAction>[1], snap: WorkoutSnapshot) =>
-      onGlassAction(action, nav, snap, ctxRef.current),
+    (action: Parameters<typeof onGlassAction>[0], nav: Parameters<typeof onGlassAction>[1], snap: WorkoutSnapshot) => {
+      lastActionAtRef.current = Date.now();
+      return onGlassAction(action, nav, snap, ctxRef.current);
+    },
     [],
   );
 
@@ -116,7 +119,20 @@ export function WorkoutGlasses() {
     getSnapshot,
     toDisplayData,
     toSplit: toSplitData,
+    toStack: toStackData,
     onGlassAction: handleGlassAction,
+    // Long press during a workout = Set done (or Skip rest while resting).
+    // Same actions as the contextual menu. A long press right after a tap is
+    // the menu gesture (tap then long press), so it is ignored.
+    onLongPress: (press, nav, snap) => {
+      if (press.phase !== 'start' || nav.screen !== 'active') return nav;
+      if (Date.now() - lastActionAtRef.current < 700) return nav;
+      const state = snap.activeState;
+      if (!state || snap.pendingExit || state.completedSets >= state.totalSets) return nav;
+      if (state.phase === 'rest') ctxRef.current.skipRest();
+      else ctxRef.current.completeSet();
+      return nav;
+    },
     deriveScreen,
     appName: 'ER WORKOUT',
     headerClock: true,
@@ -164,7 +180,7 @@ export function WorkoutGlasses() {
       return nav;
     },
     getPageMode: (screen) => {
-      if (screen === 'workout-list') return 'main';
+      if (screen === 'workout-list') return 'stack';
       if (screen === 'workout-detail' || screen === 'active') return 'split';
       return 'text';
     },
