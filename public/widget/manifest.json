@@ -43,10 +43,10 @@
   },
   "data": {
     "interval": 600,
-    "endpoint": "https://even-workout.vercel.app/api/widget",
+    "endpoint": "https://g2hub.f3tch.net/hub/workout/widget",
     "request": {
       "method": "GET",
-      "url": "https://even-workout.vercel.app/api/widget",
+      "url": "https://g2hub.f3tch.net/hub/workout/widget",
       "query": {
         "date": {
           "from": "config.date"
