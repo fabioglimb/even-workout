@@ -5,9 +5,13 @@ import {
   useCallback,
   useEffect,
   useRef,
+  useMemo,
   type ReactNode,
 } from "react";
-import type { Workout, ActiveWorkoutState, Exercise, SessionRecord, WorkoutScheduleEntry, SmartViewConfig } from "../types/workout";
+import type { Workout, ActiveWorkoutState, Exercise, SessionRecord, WorkoutScheduleEntry, SmartViewConfig, RoutinePlanEntry } from "../types/workout";
+import { routineLibrary } from "../data/routines";
+import { syncWidget } from "../data/widget-sync";
+import { dateKey } from "../utils/habits";
 import { DEFAULT_SMART_VIEW } from "../types/workout";
 import type { AppLanguage } from "../utils/i18n";
 import { presetWorkouts, getWorkoutById, getTotalSets } from "../data/workouts";
@@ -22,6 +26,10 @@ import {
   saveLanguage,
   loadWorkoutSchedule,
   saveWorkoutSchedule,
+  loadRoutinePlan,
+  saveRoutinePlan,
+  loadCheckIns,
+  saveCheckIns,
 } from "../data/persistence";
 import { storageGet, storageSet } from 'even-toolkit/storage';
 
@@ -32,6 +40,15 @@ interface WorkoutContextValue {
   customWorkouts: Workout[];
   sessionHistory: SessionRecord[];
   scheduleEntries: WorkoutScheduleEntry[];
+  /** Built-in short routines (always available, not editable in place). */
+  routines: Workout[];
+  routinePlan: RoutinePlanEntry[];
+  addPlanEntry: (workoutId: string, weekdays: number[], time: string) => void;
+  updatePlanEntry: (entry: RoutinePlanEntry) => void;
+  removePlanEntry: (id: string) => void;
+  /** Days (YYYY-MM-DD) marked done by hand. */
+  checkIns: string[];
+  toggleCheckIn: (day?: string) => void;
   loaded: boolean;
   startWorkout: (workoutId: string) => void;
   completeSet: () => void;
@@ -86,6 +103,8 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
   const [customWorkouts, setCustomWorkouts] = useState<Workout[]>(presetWorkouts);
   const [sessionHistory, setSessionHistory] = useState<SessionRecord[]>([]);
   const [scheduleEntries, setScheduleEntries] = useState<WorkoutScheduleEntry[]>([]);
+  const [routinePlan, setRoutinePlan] = useState<RoutinePlanEntry[]>([]);
+  const [checkIns, setCheckIns] = useState<string[]>([]);
   const [language, setLanguageState] = useState<AppLanguage>('en');
   const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -105,13 +124,15 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     async function init() {
-      const [saved, history, lang, schedule, favs, sv] = await Promise.all([
+      const [saved, history, lang, schedule, favs, sv, plan, days] = await Promise.all([
         loadCustomWorkouts(),
         loadSessionHistory(),
         loadLanguage(),
         loadWorkoutSchedule(),
         storageGet<string[]>('workout-favorites', []),
         storageGet<SmartViewConfig>('workout-smart-view', DEFAULT_SMART_VIEW),
+        loadRoutinePlan(),
+        loadCheckIns(),
       ]);
 
       // Only adopt stored workouts when the read actually returned data.
@@ -127,6 +148,8 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
 
       setSessionHistory(history);
       setScheduleEntries(schedule);
+      setRoutinePlan(plan);
+      setCheckIns(days);
       setLanguageState(lang);
       if (favs) setFavoriteIds(favs);
       if (sv) {
@@ -160,14 +183,63 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const allWorkouts = customWorkouts;
+  // Custom workouts first, then the built-in routines (a custom copy with the
+  // same id — e.g. an edited routine — wins).
+  const allWorkouts = useMemo(() => {
+    const ids = new Set(customWorkouts.map((w) => w.id));
+    return [...customWorkouts, ...routineLibrary.filter((r) => !ids.has(r.id))];
+  }, [customWorkouts]);
+  const allWorkoutsRef = useRef(allWorkouts);
+  allWorkoutsRef.current = allWorkouts;
+
+  // Keep the Dashboard card lines current (and roll them over after midnight).
+  useEffect(() => {
+    if (!loaded) return;
+    const input = { allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns, language };
+    syncWidget(input);
+    const timer = setInterval(() => syncWidget(input), 10 * 60 * 1000);
+    return () => clearInterval(timer);
+  }, [loaded, allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns, language]);
+
+  const addPlanEntry = useCallback((workoutId: string, weekdays: number[], time: string) => {
+    setRoutinePlan((prev) => {
+      const next = [...prev, { id: `${workoutId}:${Date.now().toString(36)}`, workoutId, weekdays: [...weekdays].sort(), time }];
+      saveRoutinePlan(next);
+      return next;
+    });
+  }, []);
+
+  const updatePlanEntry = useCallback((entry: RoutinePlanEntry) => {
+    setRoutinePlan((prev) => {
+      const next = prev.map((p) => (p.id === entry.id ? { ...entry, weekdays: [...entry.weekdays].sort() } : p));
+      saveRoutinePlan(next);
+      return next;
+    });
+  }, []);
+
+  const removePlanEntry = useCallback((id: string) => {
+    setRoutinePlan((prev) => {
+      const next = prev.filter((p) => p.id !== id);
+      saveRoutinePlan(next);
+      return next;
+    });
+  }, []);
+
+  const toggleCheckIn = useCallback((day?: string) => {
+    const key = day ?? dateKey(new Date());
+    setCheckIns((prev) => {
+      const next = prev.includes(key) ? prev.filter((d) => d !== key) : [...prev, key].sort();
+      saveCheckIns(next);
+      return next;
+    });
+  }, []);
 
   const selectedWorkout = activeState
     ? getWorkoutById(activeState.workoutId, allWorkouts) ?? null
     : null;
 
   const startWorkout = useCallback((workoutId: string) => {
-    const workout = getWorkoutById(workoutId, workoutsRef.current);
+    const workout = getWorkoutById(workoutId, allWorkoutsRef.current);
     if (!workout) return;
     setPendingExit(false);
     setNotesVisible(false);
@@ -193,7 +265,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     // Read current state to check if this completes the workout
     const current = activeState;
     if (current) {
-      const cw = workoutsRef.current;
+      const cw = allWorkoutsRef.current;
       const wo = getWorkoutById(current.workoutId, cw);
       if (wo) {
         const ex = wo.exercises[current.exerciseIndex];
@@ -219,7 +291,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
 
     setActiveState((prev) => {
       if (!prev) return prev;
-      const workout = getWorkoutById(prev.workoutId, workoutsRef.current);
+      const workout = getWorkoutById(prev.workoutId, allWorkoutsRef.current);
       if (!workout) return prev;
 
       const exercise = workout.exercises[prev.exerciseIndex];
@@ -277,7 +349,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
     setNotesVisible(false);
     setActiveState((prev) => {
       if (!prev) return prev;
-      const workout = getWorkoutById(prev.workoutId, workoutsRef.current);
+      const workout = getWorkoutById(prev.workoutId, allWorkoutsRef.current);
       if (!workout) return prev;
 
       const exercise = workout.exercises[prev.exerciseIndex];
@@ -362,7 +434,7 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
   const advanceExerciseSide = useCallback(() => {
     setActiveState((prev) => {
       if (!prev) return prev;
-      const workout = getWorkoutById(prev.workoutId, workoutsRef.current);
+      const workout = getWorkoutById(prev.workoutId, allWorkoutsRef.current);
       const exercise = workout?.exercises[prev.exerciseIndex];
       if (!exercise || exercise.durationSeconds == null) return prev;
       return {
@@ -384,7 +456,10 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
 
   const updateWorkout = useCallback((workout: Workout) => {
     setCustomWorkouts((prev) => {
-      const next = prev.map((w) => (w.id === workout.id ? workout : w));
+      // Editing a built-in routine stores it as a custom copy with the same id.
+      const next = prev.some((w) => w.id === workout.id)
+        ? prev.map((w) => (w.id === workout.id ? workout : w))
+        : [...prev, workout];
       saveCustomWorkouts(next);
       return next;
     });
@@ -482,6 +557,13 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
         customWorkouts,
         sessionHistory,
         scheduleEntries,
+        routines: routineLibrary,
+        routinePlan,
+        addPlanEntry,
+        updatePlanEntry,
+        removePlanEntry,
+        checkIns,
+        toggleCheckIn,
         loaded,
         startWorkout,
         completeSet,

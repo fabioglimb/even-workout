@@ -1,4 +1,4 @@
-import type { ActiveWorkoutState, Workout, SessionRecord, SmartViewConfig } from '../types/workout';
+import type { ActiveWorkoutState, Workout, SessionRecord, SmartViewConfig, RoutinePlanEntry, WorkoutScheduleEntry } from '../types/workout';
 import type { AppLanguage } from '../utils/i18n';
 import { truncate } from 'even-toolkit/text-utils';
 import { glassHeader, renderTextPageLines } from 'even-toolkit/types';
@@ -15,6 +15,9 @@ export interface WorkoutSnapshot {
   notesVisible: boolean;
   smartView: SmartViewConfig;
   glassViewMode: 'full' | 'smart';
+  routinePlan: RoutinePlanEntry[];
+  scheduleEntries: WorkoutScheduleEntry[];
+  checkIns: string[];
 }
 
 export interface WorkoutActions {

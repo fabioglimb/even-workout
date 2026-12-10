@@ -1,0 +1,118 @@
+{
+  "layout": "layout.json",
+  "config": {
+    "date": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.date"
+      }
+    },
+    "tz": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.tz"
+      }
+    },
+    "streak": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.streak"
+      }
+    },
+    "next": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.next"
+      }
+    },
+    "week": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.week"
+      }
+    },
+    "items": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.items"
+      }
+    },
+    "ahead": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.ahead"
+      }
+    }
+  },
+  "interval": {
+    "seconds": 600
+  },
+  "data": {
+    "interval": 600,
+    "endpoint": "https://g2hub.f3tch.net/hub/workout/widget",
+    "request": {
+      "method": "GET",
+      "url": "https://g2hub.f3tch.net/hub/workout/widget",
+      "query": {
+        "date": {
+          "from": "config.date"
+        },
+        "tz": {
+          "from": "config.tz"
+        },
+        "streak": {
+          "from": "config.streak"
+        },
+        "next": {
+          "from": "config.next"
+        },
+        "week": {
+          "from": "config.week"
+        },
+        "items": {
+          "from": "config.items"
+        },
+        "ahead": {
+          "from": "config.ahead"
+        }
+      }
+    },
+    "responseMap": {
+      "title": "$.title",
+      "next": "$.next",
+      "week": "$.week",
+      "items": "$.items"
+    }
+  },
+  "defaultData": {
+    "config": {
+      "date": "",
+      "tz": "Europe/Rome",
+      "streak": "",
+      "next": "",
+      "week": "",
+      "items": "",
+      "ahead": ""
+    },
+    "response": {
+      "title": "ER WORKOUT   12-day streak",
+      "next": "Next 07:30\nMorning Mobility\n5 min · 6 moves",
+      "week": "M ■  T ■  W □  T ·  F ·  S ·  S ·",
+      "items": "✓ 07:30  Morning Mobility  5 min\n○ 13:00  Desk Break  3 min\n○ 22:00  Evening Stretch  4 min"
+    }
+  },
+  "bindings": {
+    "title": {
+      "from": "data.title"
+    },
+    "next": {
+      "from": "data.next"
+    },
+    "week": {
+      "from": "data.week"
+    },
+    "items": {
+      "from": "data.items"
+    }
+  }
+}

@@ -6,7 +6,8 @@ import { activeScreen, buildActiveSplit } from './screens/active';
 import { completeScreen } from './screens/complete';
 import { editorScreen } from './screens/editor';
 import { historyScreen } from './screens/history';
-import type { GlassNavState, SplitData } from 'even-toolkit/types';
+import type { GlassNavState, SplitData, StackData } from 'even-toolkit/types';
+import { renderTextPageLines } from 'even-toolkit/types';
 
 export type { WorkoutSnapshot, WorkoutActions };
 export { workoutDetailLineCount } from './screens/workout-detail';
@@ -30,4 +31,21 @@ export function toSplitData(snapshot: WorkoutSnapshot, nav: GlassNavState): Spli
     default:
       return { header: '', panes: ['', ''] };
   }
+}
+
+/**
+ * Today home as stacked blocks with their own text brightness (SDK 0.0.14+):
+ * weekday and streak, then the week strip dimmed, then today's routines and
+ * workouts at full brightness. Older Even apps show all blocks at full brightness.
+ */
+export function toStackData(snapshot: WorkoutSnapshot, nav: GlassNavState): StackData {
+  const { lines } = workoutListScreen.display(snapshot, nav);
+  const [header, week, sep, ...list] = lines;
+  return {
+    blocks: [
+      { text: renderTextPageLines(header ? [header] : []), height: 31, brightness: 3 },
+      { text: renderTextPageLines([week, sep].filter((l): l is NonNullable<typeof l> => !!l)), height: 58, brightness: 1 },
+      { text: renderTextPageLines(list), brightness: 4 },
+    ],
+  };
 }
