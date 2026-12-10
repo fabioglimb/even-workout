@@ -727,6 +727,9 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   'routines.emptyPlan': {
     en: 'Nothing planned yet. Pick a short routine and the days you want to do it: it shows up on the glasses each day.', it: 'Ancora niente in programma. Scegli una routine breve e i giorni in cui farla: la ritrovi sugli occhiali ogni giorno.', es: 'Aún no hay nada planificado. Elige una rutina corta y los días: aparecerá en las gafas cada día.', fr: 'Rien de prévu. Choisissez une routine courte et les jours : elle apparaîtra sur les lunettes chaque jour.', de: 'Noch nichts geplant. Wähle eine kurze Routine und die Tage: Sie erscheint täglich auf der Brille.', pt: 'Nada planejado ainda. Escolha uma rotina curta e os dias: ela aparece nos óculos todo dia.',
   },
+  'routines.planShort': {
+    en: 'Add to plan', it: 'Pianifica', es: 'Planificar', fr: 'Planifier', de: 'Planen', pt: 'Planejar',
+  },
   'routines.addToPlan': {
     en: 'Add to weekly plan', it: 'Aggiungi al piano', es: 'Añadir al plan', fr: 'Ajouter au plan', de: 'Zum Plan hinzufügen', pt: 'Adicionar ao plano',
   },

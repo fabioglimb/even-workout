@@ -161,7 +161,7 @@ export default function Routines() {
               {t("routines.start")}
             </Button>
             <Button size="sm" className="flex-1" onClick={() => openAdd(r.id)}>
-              {t("routines.addToPlan")}
+              {t("routines.planShort")}
             </Button>
           </div>
         </Card>
