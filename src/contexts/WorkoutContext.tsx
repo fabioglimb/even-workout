@@ -195,11 +195,11 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
   // Keep the Dashboard card lines current (and roll them over after midnight).
   useEffect(() => {
     if (!loaded) return;
-    const input = { allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns };
+    const input = { allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns, language };
     syncWidget(input);
     const timer = setInterval(() => syncWidget(input), 10 * 60 * 1000);
     return () => clearInterval(timer);
-  }, [loaded, allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns]);
+  }, [loaded, allWorkouts, routinePlan, scheduleEntries, sessionHistory, checkIns, language]);
 
   const addPlanEntry = useCallback((workoutId: string, weekdays: number[], time: string) => {
     setRoutinePlan((prev) => {

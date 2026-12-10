@@ -1,3 +1,4 @@
+import { t, streakLabel } from '../../utils/i18n';
 import { line } from 'even-toolkit/types';
 import type { GlassScreen } from 'even-toolkit/glass-screen-router';
 import { moveHighlight } from 'even-toolkit/glass-nav';
@@ -53,8 +54,8 @@ export const workoutListScreen: GlassScreen<WorkoutSnapshot, WorkoutActions> = {
     const days = activeDays(snapshot.sessionHistory, snapshot.checkIns);
     const streak = currentStreak(days, now);
     const weekday = now.toLocaleDateString(snapshot.language, { weekday: 'long' }).toUpperCase();
-    const streakText = streak === 0 ? 'start a streak today' : streak === 1 ? '1 day streak' : `${streak} days streak`;
-    const header = line(truncate(`TODAY  ${weekday}   \u00B7   ${streakText}`, 54), 'normal');
+    const streakText = streakLabel(streak, snapshot.language);
+    const header = line(truncate(`${t('glass.today', snapshot.language)}  ${weekday}   \u00B7   ${streakText}`, 54), 'normal');
     const week = line(weekStripGlyphs(weekStrip(days, snapshot.routinePlan, snapshot.scheduleEntries, now)), 'meta');
     const sep = line('', 'separator');
     const items = homeItems(snapshot, now);

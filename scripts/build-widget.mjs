@@ -34,7 +34,7 @@ const layout = {
 };
 
 const sample = {
-  title: 'ER WORKOUT   12 days streak',
+  title: 'ER WORKOUT   12-day streak',
   next: 'Next 07:30\nMorning Mobility\n5 min · 6 moves',
   week: 'M ■  T ■  W □  T ·  F ·  S ·  S ·',
   items: '✓ 07:30  Morning Mobility  5 min\n○ 13:00  Desk Break  3 min\n○ 22:00  Evening Stretch  4 min',
@@ -53,6 +53,7 @@ const widget = defineWidget({
       next: key('next'),
       week: key('week'),
       items: key('items'),
+      ahead: key('ahead'),
     },
     interval: { seconds: 600 },
     data: {
@@ -68,12 +69,13 @@ const widget = defineWidget({
           next: { from: 'config.next' },
           week: { from: 'config.week' },
           items: { from: 'config.items' },
+          ahead: { from: 'config.ahead' },
         },
       },
       responseMap: { title: '$.title', next: '$.next', week: '$.week', items: '$.items' },
     },
     defaultData: {
-      config: { date: '', tz: 'Europe/Rome', streak: '', next: '', week: '', items: '' },
+      config: { date: '', tz: 'Europe/Rome', streak: '', next: '', week: '', items: '', ahead: '' },
       response: sample,
     },
     bindings: {

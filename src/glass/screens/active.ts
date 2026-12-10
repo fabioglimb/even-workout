@@ -9,7 +9,7 @@ import { truncate } from 'even-toolkit/text-utils';
 import { moveHighlight, clampIndex } from 'even-toolkit/glass-nav';
 import type { ActiveWorkoutState, Workout, SmartViewConfig } from '../../types/workout';
 import type { AppLanguage } from '../../utils/i18n';
-import { t } from '../../utils/i18n';
+import { t, streakLabel } from '../../utils/i18n';
 import { getSetWeight } from '../../utils/weight';
 import type { WorkoutSnapshot, WorkoutActions } from '../shared';
 import { buildPaneText, buildSplitHeader, formatDuration } from '../shared';
@@ -184,7 +184,7 @@ export function buildActiveSplit(snapshot: WorkoutSnapshot, nav: { highlightedIn
           '',
           t('glass.greatWork', lang),
           '',
-          streakAfterToday(snapshot) === 1 ? '\u25A0 1 day streak' : `\u25A0 ${streakAfterToday(snapshot)} days streak`,
+          `\u25A0 ${streakLabel(streakAfterToday(snapshot), lang, false)}`,
         ], ACTIVE_LEFT_WIDTH, 0),
         buildPaneText([
           `◆ ${t('glass.duration', lang).toUpperCase()}`,

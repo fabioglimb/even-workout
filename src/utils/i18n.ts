@@ -802,6 +802,36 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   'week.best': {
     en: 'best', it: 'record', es: 'mejor', fr: 'record', de: 'Rekord', pt: 'recorde',
   },
+  'streak.start': {
+    en: 'start a streak today', it: 'inizia una serie oggi', es: 'empieza una racha hoy', fr: 'commence une série', de: 'starte heute eine Serie', pt: 'comece uma sequência hoje',
+  },
+  'streak.one': {
+    en: '1-day streak', it: '1 giorno di fila', es: '1 día seguido', fr: '1 jour de suite', de: '1 Tag in Folge', pt: '1 dia seguido',
+  },
+  'streak.many': {
+    en: '{n}-day streak', it: '{n} giorni di fila', es: '{n} días seguidos', fr: '{n} jours de suite', de: '{n} Tage in Folge', pt: '{n} dias seguidos',
+  },
+  'glass.today': {
+    en: 'TODAY', it: 'OGGI', es: 'HOY', fr: "AUJOURD'HUI", de: 'HEUTE', pt: 'HOJE',
+  },
+  'card.next': {
+    en: 'Next', it: 'Prossima', es: 'Siguiente', fr: 'Ensuite', de: 'Als Nächstes', pt: 'Próxima',
+  },
+  'card.moves': {
+    en: 'moves', it: 'esercizi', es: 'ejercicios', fr: 'exercices', de: 'Übungen', pt: 'exercícios',
+  },
+  'card.todayDone': {
+    en: 'Today done', it: 'Oggi fatto', es: 'Hoy hecho', fr: "Fait aujourd'hui", de: 'Heute erledigt', pt: 'Hoje feito',
+  },
+  'card.completed': {
+    en: '{done} of {total} completed', it: '{done} su {total} completate', es: '{done} de {total} completadas', fr: '{done} sur {total} terminées', de: '{done} von {total} erledigt', pt: '{done} de {total} concluídas',
+  },
+  'card.trained': {
+    en: 'Trained today', it: 'Allenato oggi', es: 'Entrené hoy', fr: "Entraîné aujourd'hui", de: 'Heute trainiert', pt: 'Treinei hoje',
+  },
+  'card.nothing': {
+    en: 'Nothing planned today.\nA 3 min Desk Break keeps the streak.', it: 'Niente in programma oggi.\nUna Desk Break di 3 min tiene viva la serie.', es: 'Nada planificado hoy.\nUn Desk Break de 3 min mantiene la racha.', fr: "Rien de prévu aujourd'hui.\nUne Desk Break de 3 min garde la série.", de: 'Heute nichts geplant.\n3 Min Desk Break halten die Serie.', pt: 'Nada planejado hoje.\nUm Desk Break de 3 min mantém a sequência.',
+  },
   'glass.menuCheckIn': {
     en: 'Trained today', it: 'Allenato oggi', es: 'Entrené hoy', fr: "Entraîné aujourd'hui", de: 'Heute trainiert', pt: 'Treinei hoje',
   },
@@ -815,6 +845,13 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
     en: 'End workout', it: 'Termina allenamento', es: 'Terminar', fr: 'Terminer la séance', de: 'Training beenden', pt: 'Encerrar treino',
   },
 };
+
+/** "12-day streak" in the user's language; empty-streak text when n is 0 and `start` is true. */
+export function streakLabel(n: number, lang: AppLanguage, start = true): string {
+  if (n <= 0) return start ? t('streak.start', lang) : '';
+  if (n === 1) return t('streak.one', lang);
+  return t('streak.many', lang).replace('{n}', String(n));
+}
 
 export function t(key: string, lang: AppLanguage): string {
   const entry = translations[key];

@@ -16,6 +16,7 @@ No breaking changes. Requires `even-toolkit` 1.8.0 and Even Hub SDK 0.0.16. Exis
 - **Contextual menu on the glasses** (SDK 0.0.14+): during a workout, Set done, Start/Pause timer, Skip rest, Note, Smart/Full view and End workout without scrolling the action bar; on the home screen, Trained today.
 - **Dashboard card** (Even Realities app 2.5+): streak, next routine with time and length, and the week strip; expanded view lists today's routines with done marks.
 - Add to weekly plan from any workout's detail screen.
+- Glasses Today header, streak and Dashboard card texts follow the app language (en, it, es, fr, de, pt).
 
 ### Changed
 
@@ -24,8 +25,12 @@ No breaking changes. Requires `even-toolkit` 1.8.0 and Even Hub SDK 0.0.16. Exis
 
 ### Backend
 
-- `api/widget` (Web `fetch` handler, no platform dependency): returns the Dashboard card lines the app writes to local storage (`erw.widget.*`), after checking they are from today in the user's time zone. Stores nothing.
-- `npm run widget` regenerates `public/widget/` from `scripts/build-widget.mjs`; set `WIDGET_BASE_URL` to the server that will host `api/widget`.
+- `api/widget` (Web `fetch` handler, no platform dependency): returns the Dashboard card lines the app writes to local storage (`erw.widget.*`). The app also writes the lines for the next 6 days (`erw.widget.ahead`), so after midnight the card shows the new day's plan without opening the app. Stores nothing.
+- Served by the shared worker at `g2hub.f3tch.net/hub/workout/widget`. `npm run widget` regenerates `public/widget/` from `scripts/build-widget.mjs`; `WIDGET_BASE_URL` overrides the host.
+
+### Known limits
+
+- The card is computed on the phone: routines done on another device, or a plan more than 6 days old, show up only after ER Workout is opened again. A routine's "Next" time stays until it is marked done.
 
 ## 0.1.7
 

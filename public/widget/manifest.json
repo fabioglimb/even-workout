@@ -36,6 +36,12 @@
       "source": {
         "localStorage": "erw.widget.items"
       }
+    },
+    "ahead": {
+      "type": "string",
+      "source": {
+        "localStorage": "erw.widget.ahead"
+      }
     }
   },
   "interval": {
@@ -65,6 +71,9 @@
         },
         "items": {
           "from": "config.items"
+        },
+        "ahead": {
+          "from": "config.ahead"
         }
       }
     },
@@ -82,10 +91,11 @@
       "streak": "",
       "next": "",
       "week": "",
-      "items": ""
+      "items": "",
+      "ahead": ""
     },
     "response": {
-      "title": "ER WORKOUT   12 days streak",
+      "title": "ER WORKOUT   12-day streak",
       "next": "Next 07:30\nMorning Mobility\n5 min · 6 moves",
       "week": "M ■  T ■  W □  T ·  F ·  S ·  S ·",
       "items": "✓ 07:30  Morning Mobility  5 min\n○ 13:00  Desk Break  3 min\n○ 22:00  Evening Stretch  4 min"
