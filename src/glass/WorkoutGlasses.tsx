@@ -5,6 +5,17 @@ import { createScreenMapper, createIdExtractor } from 'even-toolkit/glass-router
 import { useWorkoutContext } from '../contexts/WorkoutContext';
 import { toDisplayData, toSplitData, onGlassAction, type WorkoutSnapshot } from './selectors';
 import type { WorkoutActions } from './shared';
+import { t } from '../utils/i18n';
+import { dateKey } from '../utils/habits';
+
+// Contextual menu item ids
+const MENU_CHECK_IN = 1;
+const MENU_SKIP_REST = 2;
+const MENU_DONE = 3;
+const MENU_TIMER = 4;
+const MENU_NOTE = 5;
+const MENU_VIEW = 6;
+const MENU_END = 7;
 
 const deriveScreen = createScreenMapper([
   { pattern: '/', screen: 'workout-list' },
@@ -42,6 +53,8 @@ export function WorkoutGlasses() {
     routinePlan,
     scheduleEntries,
     checkIns,
+    toggleCheckIn,
+    allWorkouts: workoutsForMenu,
   } = useWorkoutContext();
   const navigate = useNavigate();
   const location = useLocation();
@@ -107,6 +120,49 @@ export function WorkoutGlasses() {
     deriveScreen,
     appName: 'ER WORKOUT',
     headerClock: true,
+    // Contextual menu (SDK 0.0.14+): the same actions as the on-screen buttons,
+    // reachable without scrolling through the action bar mid-set.
+    menu: (screen, snap) => {
+      const lang = snap.language;
+      if (screen === 'workout-list') {
+        const today = dateKey(new Date());
+        return [{ id: MENU_CHECK_IN, label: snap.checkIns.includes(today) ? t('glass.menuUndoCheckIn', lang) : t('glass.menuCheckIn', lang) }];
+      }
+      if (screen !== 'active' || !snap.activeState || snap.pendingExit) return null;
+      const state = snap.activeState;
+      if (state.completedSets >= state.totalSets) return null;
+      const workout = workoutsForMenu.find((w) => w.id === state.workoutId);
+      const exercise = workout?.exercises[state.exerciseIndex];
+      const items: { id: number; label: string }[] = [];
+      if (state.phase === 'rest') {
+        items.push({ id: MENU_SKIP_REST, label: t('glass.skipRest', lang) });
+      } else {
+        if (exercise?.durationSeconds != null) {
+          items.push({ id: MENU_TIMER, label: state.exerciseRunning ? t('glass.pause', lang) : t('glass.start', lang) });
+        }
+        items.push({ id: MENU_DONE, label: t('glass.menuSetDone', lang) });
+        if (exercise?.notes) items.push({ id: MENU_NOTE, label: t('glass.note', lang) });
+      }
+      if (snap.smartView.enabled) {
+        items.push({ id: MENU_VIEW, label: snap.glassViewMode === 'smart' ? t('glass.full', lang) : t('glass.smart', lang) });
+      }
+      items.push({ id: MENU_END, label: t('glass.menuEndWorkout', lang) });
+      return items;
+    },
+    onMenuItem: (id, nav, snap) => {
+      const a = ctxRef.current;
+      if (id === MENU_CHECK_IN) toggleCheckIn();
+      if (id === MENU_SKIP_REST) a.skipRest();
+      if (id === MENU_DONE) a.completeSet();
+      if (id === MENU_TIMER) (snap.activeState?.exerciseRunning ? a.pauseExerciseTimer : a.startExerciseTimer)();
+      if (id === MENU_NOTE) a.toggleNotes();
+      if (id === MENU_VIEW) a.toggleViewMode();
+      if (id === MENU_END) {
+        a.requestExit();
+        return { ...nav, highlightedIndex: 0 };
+      }
+      return nav;
+    },
     getPageMode: (screen) => {
       if (screen === 'workout-list') return 'main';
       if (screen === 'workout-detail' || screen === 'active') return 'split';

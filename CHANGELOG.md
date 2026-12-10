@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.4.0
+
+Released: unreleased (Even Hub "Daily Utility" challenge update, Routines track)
+
+No breaking changes. Requires `even-toolkit` 1.8.0 and Even Hub SDK 0.0.16. Existing workouts, history and calendar are kept as they are.
+
+### Added
+
+- **Short routines.** Six built-in routines of 3 to 7 minutes, no equipment: Morning Mobility, Desk Break, Neck & Shoulders, Evening Stretch, Wake-Up in 7 Moves, Core in 5. They run in the same guided mode as workouts (timers, rest, unilateral sides).
+- **Weekly plan.** New Routines screen: put any routine or workout on chosen weekdays at a set time ("every day 07:30 Morning Mobility", "weekdays 13:00 Desk Break"). One-off dates stay in the Calendar.
+- **Today and streaks.** The phone home starts with a Today card: the day's planned routines with Start, done marks, the week at a glance and the current streak. "I trained today without the app" counts a day done outside the app.
+- **Today on the glasses.** The glasses home shows the weekday, the streak, a Monday-to-Sunday strip (■ done, □ missed or still to do, · rest) and today's routines first (○ to do, ✓ done), then all workouts. The finish screen shows the streak including today.
+- **Weekly summary** in History: sessions, minutes, active days against planned days, current and best streak.
+- **Contextual menu on the glasses** (SDK 0.0.14+): during a workout, Set done, Start/Pause timer, Skip rest, Note, Smart/Full view and End workout without scrolling the action bar; on the home screen, Trained today.
+- **Dashboard card** (Even Realities app 2.5+): streak, next routine with time and length, and the week strip; expanded view lists today's routines with done marks.
+- Add to weekly plan from any workout's detail screen.
+
+### Changed
+
+- The phone workout list shows your own workouts; built-in routines live in Routines. Editing a built-in routine saves your own copy.
+- `even-toolkit` 1.8.0 and Even Hub SDK 0.0.16.
+
+### Backend
+
+- `api/widget` (Web `fetch` handler, no platform dependency): returns the Dashboard card lines the app writes to local storage (`erw.widget.*`), after checking they are from today in the user's time zone. Stores nothing.
+- `npm run widget` regenerates `public/widget/` from `scripts/build-widget.mjs`; set `WIDGET_BASE_URL` to the server that will host `api/widget`.
+
 ## 0.1.7
 
 Released: 2026-04-03

@@ -799,6 +799,18 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   'week.best': {
     en: 'best', it: 'record', es: 'mejor', fr: 'record', de: 'Rekord', pt: 'recorde',
   },
+  'glass.menuCheckIn': {
+    en: 'Trained today', it: 'Allenato oggi', es: 'Entrené hoy', fr: "Entraîné aujourd'hui", de: 'Heute trainiert', pt: 'Treinei hoje',
+  },
+  'glass.menuUndoCheckIn': {
+    en: 'Undo trained today', it: 'Annulla allenato oggi', es: 'Deshacer entrené hoy', fr: 'Annuler entraîné', de: 'Heute trainiert aufheben', pt: 'Desfazer treinei hoje',
+  },
+  'glass.menuSetDone': {
+    en: 'Set done', it: 'Serie fatta', es: 'Serie hecha', fr: 'Série faite', de: 'Satz fertig', pt: 'Série feita',
+  },
+  'glass.menuEndWorkout': {
+    en: 'End workout', it: 'Termina allenamento', es: 'Terminar', fr: 'Terminer la séance', de: 'Training beenden', pt: 'Encerrar treino',
+  },
 };
 
 export function t(key: string, lang: AppLanguage): string {
