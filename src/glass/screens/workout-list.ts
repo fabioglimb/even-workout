@@ -39,7 +39,7 @@ function homeItems(snapshot: WorkoutSnapshot, now = new Date()): HomeItem[] {
     ...today.map((item): HomeItem => ({
       kind: 'today',
       workout: item.workout,
-      label: `${item.done ? '\u2713' : '\u25CB'} ${item.time}  ${item.workout.title}  ${item.workout.estimatedMinutes} min`,
+      label: `${item.done ? '\u25CF' : '\u25CB'} ${item.time}  ${item.workout.title}  ${item.workout.estimatedMinutes} min`,
     })),
     ...sorted.map((w): HomeItem => {
       const tag = isRoutine(w) ? `${w.estimatedMinutes} min` : w.difficulty.slice(0, 3).toUpperCase();
