@@ -1,4 +1,4 @@
-import type { ActiveWorkoutState, Workout, SessionRecord, SmartViewConfig } from '../types/workout';
+import type { ActiveWorkoutState, Workout, SessionRecord, SmartViewConfig, RoutinePlanEntry, WorkoutScheduleEntry } from '../types/workout';
 import type { AppLanguage } from '../utils/i18n';
 import { truncate } from 'even-toolkit/text-utils';
 import { glassHeader, renderTextPageLines } from 'even-toolkit/types';
@@ -15,6 +15,9 @@ export interface WorkoutSnapshot {
   notesVisible: boolean;
   smartView: SmartViewConfig;
   glassViewMode: 'full' | 'smart';
+  routinePlan: RoutinePlanEntry[];
+  scheduleEntries: WorkoutScheduleEntry[];
+  checkIns: string[];
 }
 
 export interface WorkoutActions {
@@ -95,4 +98,10 @@ export function buildPaneText(lines: string[], width: number, scrollPos = 0, slo
   return visible
     .map((entry) => (entry ? `${SPLIT_LINE_PREFIX}${truncate(entry, contentWidth)}` : ''))
     .join('\n');
+}
+
+/** Short localized weekday name for Date.getDay() values (0 = Sunday). */
+export function shortDay(day: number, lang: AppLanguage): string {
+  // 2024-01-07 was a Sunday: +day gives the weekday we want.
+  return new Date(2024, 0, 7 + day).toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
 }

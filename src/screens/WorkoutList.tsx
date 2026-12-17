@@ -6,10 +6,11 @@ import { Button, useDrawerHeader } from "even-toolkit/web";
 import { Skeleton } from "even-toolkit/web/skeleton";
 import { IcEditAdd } from "even-toolkit/web/icons/svg-icons";
 import { useTranslation } from "../hooks/useTranslation";
+import { TodayCard } from "../components/shared/TodayCard";
 
 export default function WorkoutList() {
   const navigate = useNavigate();
-  const { allWorkouts, removeWorkout, moveWorkout, favoriteIds, toggleFavorite, loaded } = useWorkoutContext();
+  const { customWorkouts: allWorkouts, removeWorkout, moveWorkout, favoriteIds, toggleFavorite, loaded } = useWorkoutContext();
   const { t } = useTranslation();
 
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -126,6 +127,8 @@ export default function WorkoutList() {
 
   return (
     <div className="px-3 pt-2 pb-8 flex flex-col gap-3">
+      <TodayCard />
+      <p className="text-[11px] tracking-[-0.11px] text-text-dim uppercase px-1 mt-2">{t('nav.workouts')}</p>
       {allWorkouts.map((workout, i) => {
         const isDragging = draggingIndex === i;
         return (

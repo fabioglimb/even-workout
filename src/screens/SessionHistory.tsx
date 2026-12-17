@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import { useWorkoutContext } from "../contexts/WorkoutContext";
-import { Card, Badge, Button, EmptyState, ListItem, ConfirmDialog, useDrawerHeader } from "even-toolkit/web";
+import { Card, Badge, Button, EmptyState, ListItem, ConfirmDialog, StatGrid, useDrawerHeader } from "even-toolkit/web";
 import { IcTrash } from "even-toolkit/web/icons/svg-icons";
 import { useTranslation } from "../hooks/useTranslation";
+import { activeDays, bestStreak, currentStreak, weekSummary } from "../utils/habits";
 
 export default function SessionHistory() {
-  const { sessionHistory, removeSession, clearHistory } = useWorkoutContext();
+  const { sessionHistory, removeSession, clearHistory, checkIns, routinePlan, scheduleEntries } = useWorkoutContext();
   const [confirmClear, setConfirmClear] = useState(false);
   const { t } = useTranslation();
 
@@ -18,15 +19,13 @@ export default function SessionHistory() {
     ) : undefined,
   });
 
-  const thisWeekCount = useMemo(() => {
-    const now = new Date();
-    const startOfWeek = new Date(now);
-    startOfWeek.setDate(now.getDate() - now.getDay());
-    startOfWeek.setHours(0, 0, 0, 0);
-    return sessionHistory.filter(
-      (s) => new Date(s.completedAt) >= startOfWeek
-    ).length;
-  }, [sessionHistory]);
+  const week = useMemo(
+    () => weekSummary(sessionHistory, checkIns, routinePlan, scheduleEntries),
+    [sessionHistory, checkIns, routinePlan, scheduleEntries],
+  );
+  const days = useMemo(() => activeDays(sessionHistory, checkIns), [sessionHistory, checkIns]);
+  const streak = currentStreak(days);
+  const best = bestStreak(days);
 
   const formatSessionDuration = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -46,16 +45,18 @@ export default function SessionHistory() {
   return (
     <>
       <div className="px-3 pt-4 pb-8">
-        <div className="grid grid-cols-2 gap-3 mb-6">
-          <Card variant="elevated" className="text-center">
-            <p className="text-[11px] tracking-[-0.11px] text-text-dim mb-1">{t('history.totalWorkouts')}</p>
-            <p className="text-[20px] tracking-[-0.6px] text-accent tabular-nums">{sessionHistory.length}</p>
-          </Card>
-          <Card variant="elevated" className="text-center">
-            <p className="text-[11px] tracking-[-0.11px] text-text-dim mb-1">{t('history.thisWeek')}</p>
-            <p className="text-[20px] tracking-[-0.6px] text-accent tabular-nums">{thisWeekCount}</p>
-          </Card>
-        </div>
+        <p className="text-[11px] tracking-[-0.11px] text-text-dim uppercase px-1 mb-2">{t('week.title')}</p>
+        <Card className="mb-6">
+          <StatGrid
+            columns={2}
+            stats={[
+              { label: t('week.sessions'), value: week.sessions, detail: `${sessionHistory.length} ${t('history.totalWorkouts').toLowerCase()}` },
+              { label: t('week.minutes'), value: week.minutes },
+              { label: t('week.activeDays'), value: week.plannedDays > 0 ? `${week.activeDays}/${week.plannedDays}` : week.activeDays },
+              { label: t('week.streak'), value: streak, detail: `${t('week.best')} ${best}` },
+            ]}
+          />
+        </Card>
 
         {sessionHistory.length === 0 ? (
           <EmptyState title={t('history.noSessions')} description={t('history.noSessionsDesc')} />

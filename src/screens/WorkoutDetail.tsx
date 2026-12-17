@@ -13,7 +13,7 @@ import { useTranslation } from "../hooks/useTranslation";
 export default function WorkoutDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { startWorkout, allWorkouts, removeWorkout } = useWorkoutContext();
+  const { startWorkout, allWorkouts, customWorkouts, removeWorkout } = useWorkoutContext();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const { t } = useTranslation();
 
@@ -119,13 +119,23 @@ export default function WorkoutDetail() {
           {t('detail.schedule')}
         </Button>
 
+        <Button
+          variant="secondary"
+          className="w-full mt-3"
+          onClick={() => navigate(`/routines?add=${workout.id}`)}
+        >
+          {t('routines.addToPlan')}
+        </Button>
+
         <div className="flex gap-2 mt-4">
           <Button variant="default" className="flex-1" onClick={() => navigate(`/editor/${workout.id}`)}>
             {t('detail.edit')}
           </Button>
-          <Button variant="danger" className="flex-1" onClick={() => setConfirmDelete(true)}>
-            {t('detail.delete')}
-          </Button>
+          {customWorkouts.some((w) => w.id === workout.id) && (
+            <Button variant="danger" className="flex-1" onClick={() => setConfirmDelete(true)}>
+              {t('detail.delete')}
+            </Button>
+          )}
         </div>
       </div>
       <ConfirmDialog

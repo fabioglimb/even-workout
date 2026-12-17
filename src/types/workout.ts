@@ -10,6 +10,8 @@ export interface Workout {
   exercises: Exercise[];
   /** Optional cover photo (data URL), shown on the phone app. */
   image?: string;
+  /** Built-in short routine from the routine library (not stored with custom workouts). */
+  kind?: 'routine';
 }
 
 export interface Exercise {
@@ -48,6 +50,16 @@ export interface WorkoutScheduleEntry {
   workoutId: string;
   scheduledFor: string;
   scheduledTime?: string;
+}
+
+/** A recurring slot in the weekly plan: this workout or routine on these weekdays at this time. */
+export interface RoutinePlanEntry {
+  id: string;
+  workoutId: string;
+  /** 0 = Sunday … 6 = Saturday (Date.getDay()). */
+  weekdays: number[];
+  /** HH:MM, local time. */
+  time: string;
 }
 
 export type SmartViewField = 'sets' | 'reps' | 'weight' | 'rest' | 'progress' | 'exerciseNum' | 'nextExercise';

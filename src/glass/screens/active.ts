@@ -1,3 +1,4 @@
+import { activeDays, currentStreak, dateKey } from '../../utils/habits';
 import type { GlassScreen } from 'even-toolkit/glass-screen-router';
 import { line, glassHeader } from 'even-toolkit/types';
 import type { SplitData } from 'even-toolkit/types';
@@ -8,7 +9,7 @@ import { truncate } from 'even-toolkit/text-utils';
 import { moveHighlight, clampIndex } from 'even-toolkit/glass-nav';
 import type { ActiveWorkoutState, Workout, SmartViewConfig } from '../../types/workout';
 import type { AppLanguage } from '../../utils/i18n';
-import { t } from '../../utils/i18n';
+import { t, streakLabel } from '../../utils/i18n';
 import { getSetWeight } from '../../utils/weight';
 import type { WorkoutSnapshot, WorkoutActions } from '../shared';
 import { buildPaneText, buildSplitHeader, formatDuration } from '../shared';
@@ -158,6 +159,13 @@ function buildRestRightLines(state: ActiveWorkoutState, workout: Workout, lang: 
   return lines;
 }
 
+/** Streak including today, as it will be once this session is saved. */
+function streakAfterToday(snapshot: WorkoutSnapshot): number {
+  const days = activeDays(snapshot.sessionHistory, snapshot.checkIns);
+  days.add(dateKey(new Date()));
+  return currentStreak(days);
+}
+
 export function buildActiveSplit(snapshot: WorkoutSnapshot, nav: { highlightedIndex: number }): SplitData {
   if (!snapshot.activeState || !snapshot.selectedWorkout) {
     return { header: buildSplitHeader('Workout'), panes: ['', ''] };
@@ -175,6 +183,8 @@ export function buildActiveSplit(snapshot: WorkoutSnapshot, nav: { highlightedIn
           t('glass.allSetsComplete', lang),
           '',
           t('glass.greatWork', lang),
+          '',
+          `\u25A0 ${streakLabel(streakAfterToday(snapshot), lang, false)}`,
         ], ACTIVE_LEFT_WIDTH, 0),
         buildPaneText([
           `◆ ${t('glass.duration', lang).toUpperCase()}`,
