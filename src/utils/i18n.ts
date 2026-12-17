@@ -51,22 +51,22 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   },
 
   'nav.training': {
-    en: 'Training', it: 'Allenamento', es: 'Training', fr: 'Training', de: 'Training',
-    pt: 'Training', ja: 'Training', zh: 'Training', ko: 'Training', ru: 'Training',
+    en: 'Training', it: 'Allenamento', es: 'Entrenamiento', fr: 'Entraînement', de: 'Training',
+    pt: 'Treino', ja: 'トレーニング', zh: '训练', ko: '트레이닝', ru: 'Тренировки',
   },
   'nav.workouts': {
-    en: 'Workouts', it: 'Allenamenti', es: 'Workouts', fr: 'Workouts', de: 'Workouts',
-    pt: 'Workouts', ja: 'Workouts', zh: 'Workouts', ko: 'Workouts', ru: 'Workouts',
+    en: 'Workouts', it: 'Allenamenti', es: 'Entrenamientos', fr: 'Séances', de: 'Workouts',
+    pt: 'Treinos', ja: 'ワークアウト', zh: '锻炼', ko: '운동', ru: 'Тренировки',
   },
   'nav.history': {
-    en: 'History', it: 'Cronologia', es: 'History', fr: 'History', de: 'History',
-    pt: 'History', ja: 'History', zh: 'History', ko: 'History', ru: 'History',
+    en: 'History', it: 'Cronologia', es: 'Historial', fr: 'Historique', de: 'Verlauf',
+    pt: 'Histórico', ja: '履歴', zh: '历史', ko: '기록', ru: 'История',
   },
 
   // ── Calendar ──
   'calendar.title': {
-    en: 'Calendar', it: 'Calendario', es: 'Calendar', fr: 'Calendar', de: 'Calendar',
-    pt: 'Calendar', ja: 'Calendar', zh: 'Calendar', ko: 'Calendar', ru: 'Calendar',
+    en: 'Calendar', it: 'Calendario', es: 'Calendario', fr: 'Calendrier', de: 'Kalender',
+    pt: 'Calendário', ja: 'カレンダー', zh: '日历', ko: '캘린더', ru: 'Календарь',
   },
   'calendar.forDate': {
     en: 'Plan for', it: 'Piano per', es: 'Plan for', fr: 'Plan for', de: 'Plan for',
@@ -649,11 +649,11 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   },
   'glass.smart': {
     en: 'Light', it: 'Light', es: 'Light', fr: 'Light', de: 'Light',
-    pt: 'Light', ja: 'Light', zh: 'Light', ko: 'Light', ru: 'Light',
+    pt: 'Light', ja: 'ライト', zh: '轻量', ko: '라이트', ru: 'Light',
   },
   'glass.full': {
-    en: 'Full', it: 'Full', es: 'Full', fr: 'Full', de: 'Full',
-    pt: 'Full', ja: 'Full', zh: 'Full', ko: 'Full', ru: 'Full',
+    en: 'Full', it: 'Completa', es: 'Completa', fr: 'Complète', de: 'Vollständig',
+    pt: 'Completa', ja: '全情報', zh: '完整', ko: '전체', ru: 'Полный',
   },
 
   // ── Light View Settings ──
@@ -719,7 +719,8 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
   },
   // ── Routines, Today, weekly summary (2.0) ──
   'routines.title': {
-    en: 'Routines', it: 'Routine', es: 'Rutinas', fr: 'Routines', de: 'Routinen', pt: 'Rotinas',
+    en: 'Routines', it: 'Routine', es: 'Rutinas', fr: 'Routines', de: 'Routinen',
+    pt: 'Rotinas', ja: 'ルーティン', zh: '日常训练', ko: '루틴', ru: 'Рутины',
   },
   'routines.weeklyPlan': {
     en: 'Weekly plan', it: 'Piano settimanale', es: 'Plan semanal', fr: 'Plan de la semaine', de: 'Wochenplan', pt: 'Plano semanal',
@@ -752,10 +753,12 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
     en: 'Days', it: 'Giorni', es: 'Días', fr: 'Jours', de: 'Tage', pt: 'Dias',
   },
   'routines.everyDay': {
-    en: 'Every day', it: 'Ogni giorno', es: 'Cada día', fr: 'Tous les jours', de: 'Täglich', pt: 'Todo dia',
+    en: 'Every day', it: 'Ogni giorno', es: 'Cada día', fr: 'Tous les jours', de: 'Täglich',
+    pt: 'Todo dia', ja: '毎日', zh: '每天', ko: '매일', ru: 'Каждый день',
   },
   'routines.weekdays': {
-    en: 'Weekdays', it: 'Feriali', es: 'Laborables', fr: 'En semaine', de: 'Werktags', pt: 'Dias úteis',
+    en: 'Weekdays', it: 'Feriali', es: 'Laborables', fr: 'En semaine', de: 'Werktags',
+    pt: 'Dias úteis', ja: '平日', zh: '工作日', ko: '평일', ru: 'Будни',
   },
   'routines.save': {
     en: 'Save', it: 'Salva', es: 'Guardar', fr: 'Enregistrer', de: 'Speichern', pt: 'Salvar',
@@ -812,7 +815,8 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
     en: '{n}-day streak', it: '{n} giorni di fila', es: '{n} días seguidos', fr: '{n} jours de suite', de: '{n} Tage in Folge', pt: '{n} dias seguidos',
   },
   'glass.today': {
-    en: 'TODAY', it: 'OGGI', es: 'HOY', fr: "AUJOURD'HUI", de: 'HEUTE', pt: 'HOJE',
+    en: 'TODAY', it: 'OGGI', es: 'HOY', fr: 'AUJOURD\'HUI', de: 'HEUTE',
+    pt: 'HOJE', ja: '今日', zh: '今天', ko: '오늘', ru: 'СЕГОДНЯ',
   },
   'card.next': {
     en: 'Next', it: 'Prossima', es: 'Siguiente', fr: 'Ensuite', de: 'Als Nächstes', pt: 'Próxima',
@@ -833,16 +837,28 @@ const translations: Record<string, Partial<Record<AppLanguage, string>> & { en: 
     en: 'Nothing planned today.\nA 3 min Desk Break keeps the streak.', it: 'Niente in programma oggi.\nUna Desk Break di 3 min tiene viva la serie.', es: 'Nada planificado hoy.\nUn Desk Break de 3 min mantiene la racha.', fr: "Rien de prévu aujourd'hui.\nUne Desk Break de 3 min garde la série.", de: 'Heute nichts geplant.\n3 Min Desk Break halten die Serie.', pt: 'Nada planejado hoje.\nUm Desk Break de 3 min mantém a sequência.',
   },
   'glass.menuCheckIn': {
-    en: 'Trained today', it: 'Allenato oggi', es: 'Entrené hoy', fr: "Entraîné aujourd'hui", de: 'Heute trainiert', pt: 'Treinei hoje',
+    en: 'Trained today', it: 'Allenato oggi', es: 'Entrené hoy', fr: 'Entraîné aujourd\'hui', de: 'Heute trainiert',
+    pt: 'Treinei hoje', ja: '今日トレーニング済み', zh: '今天已训练', ko: '오늘 운동함', ru: 'Тренировался сегодня',
   },
   'glass.menuUndoCheckIn': {
-    en: 'Undo trained today', it: 'Annulla allenato oggi', es: 'Deshacer entrené hoy', fr: 'Annuler entraîné', de: 'Heute trainiert aufheben', pt: 'Desfazer treinei hoje',
+    en: 'Undo trained today', it: 'Annulla allenato oggi', es: 'Deshacer entrené hoy', fr: 'Annuler entraîné', de: 'Heute trainiert aufheben',
+    pt: 'Desfazer treinei hoje', ja: '今日の記録を取消', zh: '撤销今天已训练', ko: '오늘 운동 취소', ru: 'Отменить отметку',
   },
   'glass.menuSetDone': {
-    en: 'Set done', it: 'Serie fatta', es: 'Serie hecha', fr: 'Série faite', de: 'Satz fertig', pt: 'Série feita',
+    en: 'Set done', it: 'Serie fatta', es: 'Serie hecha', fr: 'Série faite', de: 'Satz fertig',
+    pt: 'Série feita', ja: 'セット完了', zh: '本组完成', ko: '세트 완료', ru: 'Подход выполнен',
   },
   'glass.menuEndWorkout': {
-    en: 'End workout', it: 'Termina allenamento', es: 'Terminar', fr: 'Terminer la séance', de: 'Training beenden', pt: 'Encerrar treino',
+    en: 'End workout', it: 'Termina allenamento', es: 'Terminar', fr: 'Terminer la séance', de: 'Training beenden',
+    pt: 'Encerrar treino', ja: 'ワークアウト終了', zh: '结束锻炼', ko: '운동 종료', ru: 'Завершить',
+  },
+  'glass.on': {
+    en: 'On', it: 'Attiva', es: 'Activada', fr: 'Activée', de: 'An',
+    pt: 'Ativada', ja: 'オン', zh: '开', ko: '켜짐', ru: 'Вкл',
+  },
+  'glass.off': {
+    en: 'Off', it: 'Disattiva', es: 'Desactivada', fr: 'Désactivée', de: 'Aus',
+    pt: 'Desativada', ja: 'オフ', zh: '关', ko: '꺼짐', ru: 'Выкл',
   },
 };
 

@@ -99,3 +99,9 @@ export function buildPaneText(lines: string[], width: number, scrollPos = 0, slo
     .map((entry) => (entry ? `${SPLIT_LINE_PREFIX}${truncate(entry, contentWidth)}` : ''))
     .join('\n');
 }
+
+/** Short localized weekday name for Date.getDay() values (0 = Sunday). */
+export function shortDay(day: number, lang: AppLanguage): string {
+  // 2024-01-07 was a Sunday: +day gives the weekday we want.
+  return new Date(2024, 0, 7 + day).toLocaleDateString(lang, { weekday: 'short' }).replace('.', '');
+}

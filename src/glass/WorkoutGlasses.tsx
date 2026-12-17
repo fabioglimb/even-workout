@@ -17,16 +17,22 @@ const MENU_NOTE = 5;
 const MENU_VIEW = 6;
 const MENU_END = 7;
 
-// The sidebar sections the glasses can show, offered in every menu.
+// Every sidebar section of the phone app, in sidebar order, offered in every menu.
 const SECTIONS = [
   { id: 8, label: 'nav.workouts', path: '/', screen: 'workout-list' },
-  { id: 9, label: 'nav.history', path: '/history', screen: 'history' },
+  { id: 9, label: 'routines.title', path: '/routines', screen: 'routines' },
+  { id: 10, label: 'calendar.title', path: '/calendar', screen: 'calendar' },
+  { id: 11, label: 'nav.history', path: '/history', screen: 'history' },
+  { id: 12, label: 'settings.title', path: '/settings', screen: 'settings' },
 ];
 
 const deriveScreen = createScreenMapper([
   { pattern: '/', screen: 'workout-list' },
   { pattern: /^\/editor(\/|$)/, screen: 'editor' },
   { pattern: '/history', screen: 'history' },
+  { pattern: '/routines', screen: 'routines' },
+  { pattern: '/calendar', screen: 'calendar' },
+  { pattern: '/settings', screen: 'settings' },
   { pattern: /^\/workout\/[^/]+\/active$/, screen: 'active' },
   { pattern: /^\/workout\/[^/]+\/complete$/, screen: 'complete' },
   { pattern: /^\/workout\/[^/]+$/, screen: 'workout-detail' },

@@ -6,6 +6,9 @@ import { activeScreen, buildActiveSplit } from './screens/active';
 import { completeScreen } from './screens/complete';
 import { editorScreen } from './screens/editor';
 import { historyScreen } from './screens/history';
+import { routinesScreen } from './screens/routines';
+import { calendarScreen } from './screens/calendar';
+import { settingsScreen } from './screens/settings';
 import type { GlassNavState, SplitData, StackData } from 'even-toolkit/types';
 import { renderTextPageLines } from 'even-toolkit/types';
 
@@ -20,6 +23,9 @@ export const { toDisplayData, onGlassAction } = createGlassScreenRouter<WorkoutS
   'complete': completeScreen,
   'editor': editorScreen,
   'history': historyScreen,
+  'routines': routinesScreen,
+  'calendar': calendarScreen,
+  'settings': settingsScreen,
 }, 'workout-list');
 
 export function toSplitData(snapshot: WorkoutSnapshot, nav: GlassNavState): SplitData {
