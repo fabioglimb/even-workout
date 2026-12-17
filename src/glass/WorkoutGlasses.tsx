@@ -17,6 +17,12 @@ const MENU_NOTE = 5;
 const MENU_VIEW = 6;
 const MENU_END = 7;
 
+// The sidebar sections the glasses can show, offered in every menu.
+const SECTIONS = [
+  { id: 8, label: 'nav.workouts', path: '/', screen: 'workout-list' },
+  { id: 9, label: 'nav.history', path: '/history', screen: 'history' },
+];
+
 const deriveScreen = createScreenMapper([
   { pattern: '/', screen: 'workout-list' },
   { pattern: /^\/editor(\/|$)/, screen: 'editor' },
@@ -140,13 +146,14 @@ export function WorkoutGlasses() {
     // reachable without scrolling through the action bar mid-set.
     menu: (screen, snap) => {
       const lang = snap.language;
+      const sections = SECTIONS.filter((s) => s.screen !== screen).map((s) => ({ id: s.id, label: t(s.label, lang) }));
       if (screen === 'workout-list') {
         const today = dateKey(new Date());
-        return [{ id: MENU_CHECK_IN, label: snap.checkIns.includes(today) ? t('glass.menuUndoCheckIn', lang) : t('glass.menuCheckIn', lang) }];
+        return [{ id: MENU_CHECK_IN, label: snap.checkIns.includes(today) ? t('glass.menuUndoCheckIn', lang) : t('glass.menuCheckIn', lang) }, ...sections];
       }
-      if (screen !== 'active' || !snap.activeState || snap.pendingExit) return null;
+      if (screen !== 'active' || !snap.activeState || snap.pendingExit) return sections;
       const state = snap.activeState;
-      if (state.completedSets >= state.totalSets) return null;
+      if (state.completedSets >= state.totalSets) return sections;
       const workout = workoutsForMenu.find((w) => w.id === state.workoutId);
       const exercise = workout?.exercises[state.exerciseIndex];
       const items: { id: number; label: string }[] = [];
@@ -163,7 +170,7 @@ export function WorkoutGlasses() {
         items.push({ id: MENU_VIEW, label: snap.glassViewMode === 'smart' ? t('glass.full', lang) : t('glass.smart', lang) });
       }
       items.push({ id: MENU_END, label: t('glass.menuEndWorkout', lang) });
-      return items;
+      return [...items, ...sections];
     },
     onMenuItem: (id, nav, snap) => {
       const a = ctxRef.current;
@@ -173,6 +180,8 @@ export function WorkoutGlasses() {
       if (id === MENU_TIMER) (snap.activeState?.exerciseRunning ? a.pauseExerciseTimer : a.startExerciseTimer)();
       if (id === MENU_NOTE) a.toggleNotes();
       if (id === MENU_VIEW) a.toggleViewMode();
+      const section = SECTIONS.find((s) => s.id === id);
+      if (section) navigate(section.path);
       if (id === MENU_END) {
         a.requestExit();
         return { ...nav, highlightedIndex: 0 };
