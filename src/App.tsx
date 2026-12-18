@@ -7,6 +7,7 @@ import WorkoutComplete from "./screens/WorkoutComplete";
 import WorkoutEditor from "./screens/WorkoutEditor";
 import SessionHistory from "./screens/SessionHistory";
 import Settings from "./screens/Settings";
+import Privacy from "./screens/Privacy";
 import WorkoutCalendar from "./screens/WorkoutCalendar";
 import Routines from "./screens/Routines";
 import { WorkoutGlasses } from "./glass/WorkoutGlasses";
@@ -29,6 +30,7 @@ export default function App() {
             <Route path="/routines" element={<Routines />} />
             <Route path="/history" element={<SessionHistory />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/privacy" element={<Privacy />} />
           </Route>
         </Routes>
       </WorkoutProvider>

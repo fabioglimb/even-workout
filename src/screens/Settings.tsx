@@ -1,4 +1,5 @@
-import { Card, Select, Toggle, MultiSelect, useDrawerHeader } from 'even-toolkit/web';
+import { Button, Card, Select, Toggle, MultiSelect, useDrawerHeader } from 'even-toolkit/web';
+import { useNavigate } from 'react-router';
 import { useWorkoutContext } from '../contexts/WorkoutContext';
 import { APP_LANGUAGES, type AppLanguage } from '../utils/i18n';
 import { ALL_SMART_VIEW_FIELDS, type SmartViewField } from '../types/workout';
@@ -38,9 +39,10 @@ const FIELD_LABEL_KEYS: Record<SmartViewField, string> = {
 export default function Settings() {
   const { language, setLanguage, smartViewConfig, setSmartViewConfig } = useWorkoutContext();
   const { t } = useTranslation();
+  const navigate = useNavigate();
   useDrawerHeader({
     title: t('settings.title'),
-    right: <span className="text-[11px] tracking-[-0.11px] text-text-dim">v0.1.5</span>,
+    right: <span className="text-[11px] tracking-[-0.11px] text-text-dim">v0.4.1</span>,
   });
 
   const fieldOptions = ALL_SMART_VIEW_FIELDS.map((field) => ({
@@ -102,7 +104,12 @@ export default function Settings() {
       <SectionLabel>{t('settings.about')}</SectionLabel>
       <Card>
         <SettingRow label={t('settings.aboutName')} description={t('settings.aboutDesc')}>
-          <span className="text-[11px] tracking-[-0.11px] text-text-dim">v0.1.5</span>
+          <span className="text-[11px] tracking-[-0.11px] text-text-dim">v0.4.1</span>
+        </SettingRow>
+        <SettingRow label="Privacy" description="How ER Workout handles your data">
+          <Button size="sm" variant="secondary" onClick={() => navigate("/privacy")}>
+            Open
+          </Button>
         </SettingRow>
       </Card>
     </div>
